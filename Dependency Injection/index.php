@@ -1,16 +1,16 @@
 <?php
 declare(strict_types=1);
 
-require_once 'Article.php';
+require_once 'Item.php';
 require_once 'Thing.php';
 require_once 'Person.php';
 
-$person1 = new Person(
-    "Alfred",
+$anna = new Person("Anna", [
     new Wallet(),
     new HouseKeys(),
     new Smartphone(),
-    new CarKeys()
-);
+    new CarKeys(),
+    new PublicTransportCard()
+]);
 
-$person1->leaveHome();
+echo $anna->leaveHome() . "\n";

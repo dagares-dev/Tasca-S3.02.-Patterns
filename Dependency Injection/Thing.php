@@ -1,67 +1,42 @@
 <?php
 declare(strict_types=1);
 
-class Wallet implements Article
+class Wallet implements Item
 {
-    public function getName(): string
+    public function describe(): string
     {
-        return "la cartera";
-    }
-
-    public function use(): string
-    {
-        return "per tenir la documentació";
+        return "the wallet to carry my documents";
     }
 }
 
-class HouseKeys implements Article
+class HouseKeys implements Item
 {
-    public function getName(): string
+    public function describe(): string
     {
-        return "les claus de casa";
-    }
-
-    public function use(): string
-    {
-        return "per obrir la casa";
+        return "the house keys to open the door";
     }
 }
 
-class Smartphone implements Article
+class Smartphone implements Item
 {
-    public function getName(): string
+    public function describe(): string
     {
-        return "el smartphone";
-    }
-
-    public function use(): string
-    {
-        return "per estar comunicat";
+        return "the smartphone to stay in touch";
     }
 }
 
-class CarKeys implements Article
+class CarKeys implements Item
 {
-    public function getName(): string
+    public function describe(): string
     {
-        return "les claus del cotxe";
-    }
-
-    public function use(): string
-    {
-        return "per conduir";
+        return "the car keys to drive";
     }
 }
 
-class PublicTransportCard implements Article
+class PublicTransportCard implements Item
 {
-    public function getName(): string
+    public function describe(): string
     {
-        return "la targeta del transport públic";
-    }
-
-    public function use(): string
-    {
-        return "per si el cotxe es espatlla";
+        return "the public transport card in case the car breaks down";
     }
 }

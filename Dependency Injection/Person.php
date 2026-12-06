@@ -3,22 +3,15 @@ declare(strict_types=1);
 
 class Person
 {
-    public function __construct(
-        private string $name,
-        private Article $wallet,
-        private Article $houseKeys,
-        private Article $smartphone,
-        private Article $carKeys,
-        private Article $transportCard
-    ) {}
+    public function __construct(private string $name, private array $items) {}
 
-    public function leaveHome(): void
+    public function leaveHome(): string
     {
-        echo "{$this->name} surt de casa: agafa "
-            . "{$this->wallet->getName()} {$this->wallet->use()}, "
-            . "{$this->houseKeys->getName()} {$this->houseKeys->use()}, "
-            . "{$this->smartphone->getName()} {$this->smartphone->use()}, "
-            . "{$this->carKeys->getName()} {$this->carKeys->use()} i "
-            . "{$this->transportCard->getName()} {$this->transportCard->use()}.\n";
+        $parts = [];
+        foreach ($this->items as $item) {
+            $parts[] = $item->describe();
+        }
+
+        return "{$this->name} leaves home and takes " . implode(", ", $parts) . ".";
     }
 }
